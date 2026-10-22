@@ -1,0 +1,6 @@
+{
+  "name": "burgerzonk - Gourmet Street Smash Burgers",
+  "description": "Hyper-appetizing smash patties, buttered brioche, and late-night street culture meet gourmet culinary craft.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
