@@ -94,7 +94,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   };
 
   return (
-    <div className="w-full bg-surface min-h-screen text-on-surface">
+    <div className="checkout-page w-full bg-surface min-h-screen text-on-surface">
       <div className="relative w-full max-w-[1280px] mx-auto px-margin py-space-lg">
         {/* Subtle Ambient Glow Orbs */}
         <div className="absolute top-10 left-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
@@ -178,26 +178,26 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   {cart.map((item) => (
                     <div
                       key={item.id}
-                      className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors shadow-sm border border-surface-container-highest/50"
+                      className="checkout-cart-item flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors shadow-sm border border-surface-container-highest/50"
                     >
-                      <div className="flex items-start gap-space-md min-w-0">
+                      <div className="checkout-cart-item__main flex items-start gap-space-md min-w-0 w-full sm:w-auto sm:flex-1">
                         <img
                           src={item.imageUrl}
                           alt={item.name}
-                          className="w-20 h-20 rounded-lg object-cover flex-shrink-0 shadow-sm"
+                          className="checkout-cart-item__image w-20 h-20 rounded-lg object-cover flex-shrink-0 shadow-sm"
                         />
-                        <div className="flex flex-col min-w-0">
-                          <div className="flex items-center gap-space-xs">
+                        <div className="checkout-cart-item__copy flex flex-col min-w-0 flex-1">
+                          <div className="checkout-cart-item__tags flex items-center gap-space-xs">
                             <span className="px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold">
                               {item.categoryTag || 'Signature'}
                             </span>
                             <span className="font-label-sm text-label-sm text-outline">Smash Patty</span>
                           </div>
-                          <h3 className="font-headline-sm text-headline-sm text-on-surface truncate mt-0.5 font-bold">
+                          <h3 className="checkout-cart-item__name font-headline-sm text-headline-sm text-on-surface mt-0.5 font-bold">
                             {item.name}
                           </h3>
                           {item.optionsSummary && (
-                            <p className="font-body-sm text-body-sm text-outline truncate">{item.optionsSummary}</p>
+                            <p className="checkout-cart-item__options font-body-sm text-body-sm text-outline">{item.optionsSummary}</p>
                           )}
                           <span className="font-label-lg text-label-lg text-secondary mt-1 font-bold">
                             Rp {(item.totalPrice * item.quantity).toLocaleString('id-ID')}
@@ -779,14 +779,14 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
                 <div className="h-0.5 bg-surface-container-highest my-space-xs rounded-full"></div>
 
-                <div className="flex justify-between items-baseline">
+                <div className="checkout-total flex flex-col sm:flex-row sm:justify-between sm:items-baseline">
                   <div className="flex flex-col">
                     <span className="font-label-lg text-label-lg text-on-surface font-bold uppercase tracking-wide">
                       Total Order Price
                     </span>
                     <span className="font-body-sm text-body-sm text-outline">Including all street taxes &amp; tips</span>
                   </div>
-                  <div className="flex flex-col items-end">
+                  <div className="checkout-total__price flex flex-col items-start sm:items-end">
                     <span className="font-display-hero-mobile text-display-hero-mobile text-secondary font-extrabold tracking-tight">
                       Rp {totalOrderPrice.toLocaleString('id-ID')}
                     </span>
@@ -803,7 +803,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <button
                 disabled={cart.length === 0}
                 onClick={handleCheckoutSubmit}
-                className="w-full mt-space-xs py-4 px-space-lg rounded-full bg-primary-container hover:bg-secondary text-on-primary-container hover:text-on-secondary disabled:opacity-50 font-headline-sm text-headline-sm transition-all transform active:scale-[0.98] shadow-lg flex items-center justify-center gap-space-sm group font-bold"
+                className="checkout-place-order w-full mt-space-xs py-4 px-space-lg rounded-full bg-primary-container hover:bg-secondary text-on-primary-container hover:text-on-secondary disabled:opacity-50 font-headline-sm text-headline-sm transition-all transform active:scale-[0.98] shadow-lg flex items-center justify-center gap-space-sm group font-bold"
               >
                 <span>Place Order &amp; Pay Now (Rp {totalOrderPrice.toLocaleString('id-ID')})</span>
                 <span className="material-symbols-outlined text-[24px] group-hover:translate-x-1 transition-transform">

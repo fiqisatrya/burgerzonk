@@ -176,7 +176,7 @@ export default function App() {
       />
 
       {/* Main Content Page Container with top padding for fixed header */}
-      <main className="w-full pt-20 bg-surface flex-1">
+      <main className="w-full pt-[76px] md:pt-[76px] bg-surface flex-1">
         {currentRoute === 'home' && (
           <HomePage
             onNavigate={setCurrentRoute}
